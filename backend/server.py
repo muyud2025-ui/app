@@ -275,6 +275,7 @@ async def get_users(admin_user: User = Depends(get_admin_user), skip: int = 0, l
     users = await db.users.find().skip(skip).limit(limit).to_list(limit)
     for user in users:
         user.pop('password_hash', None)
+        user.pop('_id', None)
     return [User(**user) for user in users]
 
 @api_router.delete("/admin/posts/{post_id}")
