@@ -101,9 +101,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setToken(access_token);
       setUser(userData);
       
-      // Store in secure storage
-      await SecureStore.setItemAsync('auth_token', access_token);
-      await SecureStore.setItemAsync('user_data', JSON.stringify(userData));
+      // Store in async storage
+      await AsyncStorage.setItem('auth_token', access_token);
+      await AsyncStorage.setItem('user_data', JSON.stringify(userData));
       
       // Set default header for axios
       axios.defaults.headers.common['Authorization'] = `Bearer ${access_token}`;
