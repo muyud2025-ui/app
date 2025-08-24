@@ -98,25 +98,40 @@ class VtalkAPITester:
                 self.user_token = response["access_token"]
                 self.test_user_id = response["user"]["id"]
                 self.log_test("User Registration", True, f"User registered successfully with ID: {self.test_user_id}")
-                
-                # Test username validation (max 3 words)
-                invalid_user_data = registration_data.copy()
-                invalid_user_data["email"] = "invalid@test.com"
-                invalid_user_data["username"] = "This Is More Than Three Words"
-                
-                success2, response2 = self.make_request("POST", "/auth/register", invalid_user_data)
-                if not success2 and "3 words" in str(response2):
-                    self.log_test("Username Validation (Max 3 Words)", True, "Correctly rejected username with >3 words")
-                else:
-                    self.log_test("Username Validation (Max 3 Words)", False, f"Should reject >3 words: {response2}")
-                
-                return True
             else:
                 self.log_test("User Registration", False, f"Missing token or user data: {response}")
                 return False
         else:
-            self.log_test("User Registration", False, str(response))
-            return False
+            # If registration fails due to existing user, try login instead
+            if "already registered" in str(response):
+                login_data = {
+                    "email": TEST_USER_EMAIL,
+                    "password": TEST_USER_PASSWORD
+                }
+                success_login, response_login = self.make_request("POST", "/auth/login", login_data)
+                if success_login:
+                    self.user_token = response_login["access_token"]
+                    self.test_user_id = response_login["user"]["id"]
+                    self.log_test("User Registration", True, f"User already exists, logged in with ID: {self.test_user_id}")
+                else:
+                    self.log_test("User Registration", False, f"User exists but login failed: {response_login}")
+                    return False
+            else:
+                self.log_test("User Registration", False, str(response))
+                return False
+        
+        # Test username validation (max 3 words)
+        invalid_user_data = registration_data.copy()
+        invalid_user_data["email"] = "invalid@test.com"
+        invalid_user_data["username"] = "This Is More Than Three Words"
+        
+        success2, response2 = self.make_request("POST", "/auth/register", invalid_user_data)
+        if not success2 and "3 words" in str(response2):
+            self.log_test("Username Validation (Max 3 Words)", True, "Correctly rejected username with >3 words")
+        else:
+            self.log_test("Username Validation (Max 3 Words)", False, f"Should reject >3 words: {response2}")
+        
+        return True
     
     def test_user_login(self) -> bool:
         """Test user login endpoint"""
