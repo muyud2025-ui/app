@@ -123,7 +123,7 @@ export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const loadStoredLanguage = async () => {
     try {
-      const storedLanguage = await SecureStore.getItemAsync('user_language');
+      const storedLanguage = await AsyncStorage.getItem('user_language');
       if (storedLanguage) {
         setLanguage(storedLanguage);
       } else {
