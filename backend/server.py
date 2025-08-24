@@ -281,13 +281,13 @@ async def get_comments(post_id: str, skip: int = 0, limit: int = 50):
     return [Comment(**comment) for comment in comments]
 
 # Admin Routes
-@api_router.get("/admin/users", response_model=List[User])
+@api_router.get("/admin/users", response_model=List[UserResponse])
 async def get_users(admin_user: User = Depends(get_admin_user), skip: int = 0, limit: int = 50):
     users = await db.users.find().skip(skip).limit(limit).to_list(limit)
     for user in users:
         user.pop('password_hash', None)
         user.pop('_id', None)
-    return [User(**user) for user in users]
+    return [UserResponse(**user) for user in users]
 
 @api_router.delete("/admin/posts/{post_id}")
 async def delete_post(post_id: str, admin_user: User = Depends(get_admin_user)):
