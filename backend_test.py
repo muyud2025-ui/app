@@ -372,7 +372,14 @@ class VtalkAPITester:
         if success:
             self.admin_token = response["access_token"]
             self.admin_user_id = response["user"]["id"]
-            self.log_test("Admin User Creation", True, f"Admin user created with ID: {self.admin_user_id}")
+            
+            # Promote to admin using test endpoint
+            promote_success, promote_response = self.make_request("POST", f"/test/promote-admin/{self.admin_user_id}")
+            if promote_success:
+                self.log_test("Admin User Creation", True, f"Admin user created and promoted with ID: {self.admin_user_id}")
+            else:
+                self.log_test("Admin User Creation", False, f"Failed to promote user to admin: {promote_response}")
+                return False
             return True
         else:
             # Try to login if user already exists
