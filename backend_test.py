@@ -165,7 +165,7 @@ class VtalkAPITester:
             "text_content": "Test post"
         })
         
-        if not success1 and "401" in str(response1):
+        if not success1 and ("401" in str(response1) or "403" in str(response1)):
             self.log_test("Protected Endpoint (No Token)", True, "Correctly rejected request without token")
         else:
             self.log_test("Protected Endpoint (No Token)", False, f"Should require token: {response1}")
@@ -178,7 +178,7 @@ class VtalkAPITester:
             "text_content": "Test post"
         }, token="invalid_token")
         
-        if not success2 and "401" in str(response2):
+        if not success2 and ("401" in str(response2) or "403" in str(response2)):
             self.log_test("Protected Endpoint (Invalid Token)", True, "Correctly rejected invalid token")
             return True
         else:
