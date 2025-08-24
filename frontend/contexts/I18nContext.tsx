@@ -141,7 +141,7 @@ export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const changeLanguage = async (lang: string) => {
     try {
       setLanguage(lang);
-      await SecureStore.setItemAsync('user_language', lang);
+      await AsyncStorage.setItem('user_language', lang);
     } catch (error) {
       console.error('Error saving language:', error);
     }
