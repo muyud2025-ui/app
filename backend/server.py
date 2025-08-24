@@ -298,6 +298,18 @@ async def delete_comment(comment_id: str, admin_user: User = Depends(get_admin_u
         raise HTTPException(status_code=404, detail="Comment not found")
     return {"message": "Comment deleted successfully"}
 
+# Test endpoint to promote user to admin (for testing only)
+@api_router.post("/test/promote-admin/{user_id}")
+async def promote_to_admin(user_id: str):
+    """Test endpoint to promote a user to admin role - FOR TESTING ONLY"""
+    result = await db.users.update_one(
+        {"id": user_id},
+        {"$set": {"role": "admin"}}
+    )
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="User not found")
+    return {"message": "User promoted to admin successfully"}
+
 # Include the router in the main app
 app.include_router(api_router)
 
