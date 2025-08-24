@@ -198,7 +198,9 @@ async def login(login_data: UserLogin):
     
     token = create_access_token(user['id'], user['email'], user['role'])
     
-    user.pop('password_hash')  # Remove password from response
+    # Remove MongoDB fields and password from response
+    user.pop('password_hash', None)
+    user.pop('_id', None)
     
     return TokenResponse(
         access_token=token,
