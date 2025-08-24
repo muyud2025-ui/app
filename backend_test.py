@@ -372,9 +372,6 @@ class VtalkAPITester:
         if success:
             self.admin_token = response["access_token"]
             self.admin_user_id = response["user"]["id"]
-            
-            # Manually promote to admin (in real app, this would be done differently)
-            # For testing purposes, we'll assume the first user or specific user is admin
             self.log_test("Admin User Creation", True, f"Admin user created with ID: {self.admin_user_id}")
             return True
         else:
