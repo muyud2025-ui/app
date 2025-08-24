@@ -180,7 +180,7 @@ async def register(user_data: UserRegister):
     token = create_access_token(user.id, user.email, user.role)
     
     user_dict = user.dict()
-    user_dict.pop('password_hash')  # Remove password from response
+    user_dict.pop('password_hash', None)  # Remove password from response
     
     return TokenResponse(
         access_token=token,
