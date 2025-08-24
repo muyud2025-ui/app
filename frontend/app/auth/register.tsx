@@ -284,7 +284,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#333',
   },
-  pickerContainer: {
+  languagePicker: {
     gap: 8,
   },
   pickerLabel: {
@@ -292,13 +292,30 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '500',
   },
-  picker: {
-    backgroundColor: '#1a1a1a',
-    borderRadius: 12,
+  languageOptions: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  languageOption: {
+    flex: 1,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    borderRadius: 8,
     borderWidth: 1,
     borderColor: '#333',
+    backgroundColor: '#1a1a1a',
+    alignItems: 'center',
   },
-  pickerStyle: {
+  activeLanguageOption: {
+    backgroundColor: '#007AFF',
+    borderColor: '#007AFF',
+  },
+  languageOptionText: {
+    color: '#666',
+    fontSize: 14,
+    fontWeight: '500',
+  },
+  activeLanguageOptionText: {
     color: '#fff',
   },
   button: {
