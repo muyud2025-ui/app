@@ -151,39 +151,49 @@ export default function Register() {
               secureTextEntry
             />
 
-            <View style={styles.pickerContainer}>
-              <Text style={styles.pickerLabel}>{t('country')}</Text>
-              <View style={styles.picker}>
-                <Picker
-                  selectedValue={country}
-                  onValueChange={setCountry}
-                  style={styles.pickerStyle}
-                  dropdownIconColor="#007AFF"
-                >
-                  {COUNTRIES.map((item) => (
-                    <Picker.Item
-                      key={item.value}
-                      label={item.label}
-                      value={item.value}
-                      color="#000"
-                    />
-                  ))}
-                </Picker>
-              </View>
-            </View>
+            <TextInput
+              style={styles.input}
+              placeholder={t('country')}
+              placeholderTextColor="#666"
+              value={country}
+              onChangeText={setCountry}
+            />
 
-            <View style={styles.pickerContainer}>
+            <View style={styles.languagePicker}>
               <Text style={styles.pickerLabel}>{t('language')}</Text>
-              <View style={styles.picker}>
-                <Picker
-                  selectedValue={selectedLanguage}
-                  onValueChange={setSelectedLanguage}
-                  style={styles.pickerStyle}
-                  dropdownIconColor="#007AFF"
+              <View style={styles.languageOptions}>
+                <TouchableOpacity
+                  style={[
+                    styles.languageOption,
+                    selectedLanguage === 'en' && styles.activeLanguageOption
+                  ]}
+                  onPress={() => setSelectedLanguage('en')}
                 >
-                  <Picker.Item label="English" value="en" color="#000" />
-                  <Picker.Item label="العربية" value="ar" color="#000" />
-                </Picker>
+                  <Text
+                    style={[
+                      styles.languageOptionText,
+                      selectedLanguage === 'en' && styles.activeLanguageOptionText
+                    ]}
+                  >
+                    English
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={[
+                    styles.languageOption,
+                    selectedLanguage === 'ar' && styles.activeLanguageOption
+                  ]}
+                  onPress={() => setSelectedLanguage('ar')}
+                >
+                  <Text
+                    style={[
+                      styles.languageOptionText,
+                      selectedLanguage === 'ar' && styles.activeLanguageOptionText
+                    ]}
+                  >
+                    العربية
+                  </Text>
+                </TouchableOpacity>
               </View>
             </View>
 
