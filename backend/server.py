@@ -108,6 +108,17 @@ class CommentCreate(BaseModel):
     media_data: str
     symbols: str = ""
 
+class UserResponse(BaseModel):
+    id: str
+    email: EmailStr
+    username: str
+    role: UserRole = UserRole.USER
+    country: str
+    language: str = "en"
+    profile_picture: Optional[str] = None
+    created_at: datetime
+    is_active: bool = True
+
 class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
