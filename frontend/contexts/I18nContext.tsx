@@ -127,11 +127,7 @@ export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (storedLanguage) {
         setLanguage(storedLanguage);
       } else {
-        // Use device locale as fallback
-        const deviceLanguage = Localization.locale.split('-')[0];
-        if (deviceLanguage === 'ar') {
-          setLanguage('ar');
-        }
+        // Default to English if no stored language
       }
     } catch (error) {
       console.error('Error loading stored language:', error);
